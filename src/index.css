@@ -1,0 +1,434 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Removed unsupported @custom-variant dark (&:is(.dark *)); */
+
+:root {
+  --font-size: 16px;
+  --font-family: 'Montserrat', sans-serif;
+  
+  /* Biztow Brand Colors with New Gradient */
+  --biztow-dark-navy: #1A252F;
+  --biztow-charcoal: #121212;
+  --biztow-brand-teal: #00a1a1;
+  --biztow-brand-dark-teal: #101f28;
+  --biztow-brand-light-teal: #33b8b8;
+  --biztow-brand-lighter-teal: #66c9c9;
+  --biztow-brand-coral: #ee3324;
+  --biztow-brand-coral-light: #f26b43;
+  --biztow-brand-coral-dark: #ef3e23;
+  --biztow-white: #FFFFFF;
+  --biztow-light-gray: #D3D3D3;
+  --biztow-medium-gray: #8A8A8A;
+  --biztow-dark-gray: #2A2A2A;
+  --biztow-navy-light: #2D3A47;
+  --biztow-navy-lighter: #3F4C59;
+  
+  --background: var(--biztow-charcoal);
+  --foreground: var(--biztow-white);
+  --card: var(--biztow-dark-navy);
+  --card-foreground: var(--biztow-white);
+  --popover: var(--biztow-dark-navy);
+  --popover-foreground: var(--biztow-white);
+  --primary: var(--biztow-brand-teal);
+  --primary-foreground: var(--biztow-white);
+  --secondary: var(--biztow-navy-light);
+  --secondary-foreground: var(--biztow-white);
+  --muted: var(--biztow-dark-gray);
+  --muted-foreground: var(--biztow-light-gray);
+  --accent: var(--biztow-brand-teal);
+  --accent-foreground: var(--biztow-white);
+  --destructive: #dc2626;
+  --destructive-foreground: var(--biztow-white);
+  --border: var(--biztow-navy-light);
+  --input: var(--biztow-navy-light);
+  --input-background: var(--biztow-navy-light);
+  --switch-background: var(--biztow-navy-light);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--biztow-brand-teal);
+  --chart-1: var(--biztow-brand-teal);
+  --chart-2: var(--biztow-dark-navy);
+  --chart-3: var(--biztow-navy-light);
+  --chart-4: var(--biztow-brand-light-teal);
+  --chart-5: var(--biztow-medium-gray);
+  --radius: 0.75rem;
+  --sidebar: var(--biztow-dark-navy);
+  --sidebar-foreground: var(--biztow-white);
+  --sidebar-primary: var(--biztow-brand-teal);
+  --sidebar-primary-foreground: var(--biztow-white);
+  --sidebar-accent: var(--biztow-navy-light);
+  --sidebar-accent-foreground: var(--biztow-white);
+  --sidebar-border: var(--biztow-navy-light);
+  --sidebar-ring: var(--biztow-brand-teal);
+}
+
+:root {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: color-mix(in srgb, var(--color-ring) 50%, transparent);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, var(--biztow-charcoal) 0%, var(--biztow-dark-navy) 100%);
+    min-height: 100vh;
+  }
+}
+
+/**
+ * Enhanced typography with letter-spacing for premium feel - Using Montserrat Bold as per brand identity
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--biztow-white);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    h2 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--biztow-white);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    h3 {
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--biztow-white);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    h4 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: var(--biztow-white);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    h5 {
+      font-size: 1.375rem;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0.015em;
+      color: var(--biztow-white);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    p {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--biztow-light-gray);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--biztow-light-gray);
+      letter-spacing: 0.025em;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    button {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.025em;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    input {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.4;
+      font-family: 'Montserrat', sans-serif;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+  scroll-behavior: smooth;
+}
+
+/* Custom utility classes for Biztow brand identity with new gradient */
+@layer utilities {
+  .text-biztow-teal {
+    color: var(--biztow-brand-teal);
+  }
+  
+  .text-biztow-coral {
+    color: var(--biztow-brand-coral);
+  }
+  
+  .text-biztow-light-gray {
+    color: var(--biztow-light-gray);
+  }
+  
+  .text-biztow-white {
+    color: var(--biztow-white);
+  }
+  
+  .bg-biztow-dark-navy {
+    background-color: var(--biztow-dark-navy);
+  }
+  
+  .bg-biztow-charcoal {
+    background-color: var(--biztow-charcoal);
+  }
+  
+  .bg-biztow-teal {
+    background-color: var(--biztow-brand-teal);
+  }
+  
+  .bg-biztow-coral {
+    background-color: var(--biztow-brand-coral);
+  }
+  
+  .border-biztow-teal {
+    border-color: var(--biztow-brand-teal);
+  }
+  
+  .border-biztow-coral {
+    border-color: var(--biztow-brand-coral);
+  }
+  
+  .border-biztow-navy-light {
+    border-color: var(--biztow-navy-light);
+  }
+  
+  .hover\:bg-biztow-light-teal:hover {
+    background-color: var(--biztow-brand-light-teal);
+  }
+  
+  .hover\:bg-biztow-navy-light:hover {
+    background-color: var(--biztow-navy-light);
+  }
+  
+  .gradient-dark {
+    background: linear-gradient(135deg, var(--biztow-charcoal) 0%, var(--biztow-dark-navy) 100%);
+  }
+  
+  /* Updated Brand Gradient - Coral to Teal */
+  .gradient-brand {
+    background: linear-gradient(135deg, var(--biztow-brand-coral) 0%, var(--biztow-brand-coral-light) 25%, var(--biztow-brand-teal) 75%, var(--biztow-brand-light-teal) 100%);
+  }
+  
+  .gradient-teal {
+    background: linear-gradient(135deg, var(--biztow-brand-coral) 0%, var(--biztow-brand-coral-light) 25%, var(--biztow-brand-teal) 75%, var(--biztow-brand-light-teal) 100%);
+  }
+  
+  .gradient-flowing {
+    background: linear-gradient(45deg, var(--biztow-brand-coral) 0%, var(--biztow-brand-coral-light) 30%, var(--biztow-brand-teal) 70%, var(--biztow-brand-lighter-teal) 100%);
+  }
+  
+  /* Updated Glow Effects with Brand Gradient Colors */
+  .glow-brand {
+    box-shadow: 0 0 20px var(--biztow-brand-coral), 0 0 40px var(--biztow-brand-teal);
+  }
+  
+  .glow-teal {
+    box-shadow: 0 0 20px var(--biztow-brand-coral), 0 0 40px var(--biztow-brand-teal);
+  }
+  
+  .glow-brand-soft {
+    box-shadow: 0 0 40px rgba(255, 122, 122, 0.3), 0 0 60px rgba(0, 161, 161, 0.2);
+  }
+  
+  .glow-teal-soft {
+    box-shadow: 0 0 40px rgba(255, 122, 122, 0.3), 0 0 60px rgba(0, 161, 161, 0.2);
+  }
+  
+  .text-glow-brand {
+    text-shadow: 0 0 20px var(--biztow-brand-coral), 0 0 30px var(--biztow-brand-teal);
+  }
+  
+  .text-glow-teal {
+    text-shadow: 0 0 20px var(--biztow-brand-coral), 0 0 30px var(--biztow-brand-teal);
+  }
+  
+  .border-glow-brand {
+    border: 1px solid var(--biztow-brand-teal);
+    box-shadow: 0 0 10px rgba(255, 122, 122, 0.4), 0 0 20px rgba(0, 161, 161, 0.4);
+  }
+  
+  .border-glow-teal {
+    border: 1px solid var(--biztow-brand-teal);
+    box-shadow: 0 0 10px rgba(255, 122, 122, 0.4), 0 0 20px rgba(0, 161, 161, 0.4);
+  }
+  
+  .cinematic-shadow {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  }
+  
+  .parallax-bg {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  
+  /* Flowing line pattern inspired by brand identity with gradient colors */
+  .flowing-lines {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .flowing-lines::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 50 Q30 30 50 50 T90 50' stroke='%2300a1a1' stroke-width='0.5' fill='none' opacity='0.3'/%3E%3Cpath d='M10 60 Q30 40 50 60 T90 60' stroke='%23FF7A7A' stroke-width='0.5' fill='none' opacity='0.2'/%3E%3Cpath d='M10 40 Q30 20 50 40 T90 40' stroke='%2300a1a1' stroke-width='0.5' fill='none' opacity='0.1'/%3E%3C/svg%3E") repeat;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+/* Custom animations with brand gradient theme */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow-brand {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 122, 122, 0.4), 0 0 40px rgba(0, 161, 161, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 122, 122, 0.6), 0 0 60px rgba(0, 161, 161, 0.5);
+  }
+}
+
+@keyframes pulse-glow-teal {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 122, 122, 0.4), 0 0 40px rgba(0, 161, 161, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 122, 122, 0.6), 0 0 60px rgba(0, 161, 161, 0.5);
+  }
+}
+
+@keyframes flowing-wave {
+  0% {
+    transform: translateX(-100%) translateY(0);
+  }
+  50% {
+    transform: translateX(0) translateY(-10px);
+  }
+  100% {
+    transform: translateX(100%) translateY(0);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.animate-pulse-glow-brand {
+  animation: pulse-glow-brand 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow-teal {
+  animation: pulse-glow-brand 2s ease-in-out infinite;
+}
+
+.animate-flowing-wave {
+  animation: flowing-wave 4s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Scrollbar styling with brand gradient theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--biztow-charcoal);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--biztow-brand-coral) 0%, var(--biztow-brand-teal) 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--biztow-brand-coral-light) 0%, var(--biztow-brand-light-teal) 100%);
+}
